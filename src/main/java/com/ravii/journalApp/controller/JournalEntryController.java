@@ -1,47 +1,53 @@
 package com.ravii.journalApp.controller;
 
 import com.ravii.journalApp.entity.JournalEntry;
-import com.ravii.journalApp.utility.Utilities;
+import com.ravii.journalApp.service.JournalEntryService;
+import org.bson.types.ObjectId;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import java.sql.Array;
-import java.util.ArrayList;
-import java.util.HashMap;
+import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 @RestController
-@RequestMapping("/_journal/")
+@RequestMapping("/journal/")
 public class JournalEntryController {
 
-    private Map<Long, JournalEntry> journalEntries = new HashMap<>();
+    @Autowired
+    private JournalEntryService journalEntryService;
 
     @GetMapping
     public List<JournalEntry> getAll(){
-        return new ArrayList<>(journalEntries.values());
+        return journalEntryService.getAll();
     }
 
     @PostMapping
-    public boolean createEntry(@RequestBody JournalEntry newJournalEntry){
-        //long journalID = Utilities.generateLongID();
-        journalEntries.put(newJournalEntry.getId(), newJournalEntry);
-        return true;
+    public JournalEntry createEntry(@RequestBody JournalEntry newJournalEntry){
+        newJournalEntry.setDate(LocalDateTime.now());
+        journalEntryService.saveEntry(newJournalEntry);
+        return newJournalEntry;
     }
 
     @GetMapping("id/{journalId}")
-    public JournalEntry getById(@PathVariable Long journalId){
-        return journalEntries.get(journalId);
+    public JournalEntry getJournalEntryById(@PathVariable ObjectId journalId){
+        return journalEntryService.findById(journalId).orElse(null);
     }
 
     @DeleteMapping("id/{journalId}")
-    public JournalEntry deleteJournalById(@PathVariable Long journalId){
-        return journalEntries.remove(journalId);
+    public boolean deleteJournalById(@PathVariable ObjectId journalId){
+        journalEntryService.deleteById(journalId);
+        return true;
     }
 
     @PutMapping("id/{journalId}")
-    public JournalEntry updateJournalById(@PathVariable Long journalId, @RequestBody JournalEntry updatedEntry){
-        return journalEntries.put(journalId, updatedEntry);
+    public JournalEntry updateJournalById(@PathVariable ObjectId journalId, @RequestBody JournalEntry updatedEntry){
+        JournalEntry oldEntry = journalEntryService.findById(journalId).orElse(null);
+        if(oldEntry != null){
+            oldEntry.setTitle(updatedEntry.getTitle() != null && !updatedEntry.getTitle().equals("") ? updatedEntry.getTitle() : oldEntry.getTitle());
+            oldEntry.setContent(updatedEntry.getContent() != null && !updatedEntry.getContent().equals("") ? updatedEntry.getContent() : oldEntry.getContent());
+        }
+        journalEntryService.saveEntry(oldEntry);
+        return oldEntry;
     }
 
 }

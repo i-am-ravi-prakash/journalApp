@@ -2,6 +2,7 @@ package com.ravii.journalApp.controller;
 
 import com.ravii.journalApp.entity.JournalEntry;
 import com.ravii.journalApp.service.JournalEntryService;
+import com.ravii.journalApp.utility.Utilities;
 import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -43,8 +44,8 @@ public class JournalEntryController {
     public JournalEntry updateJournalById(@PathVariable ObjectId journalId, @RequestBody JournalEntry updatedEntry){
         JournalEntry oldEntry = journalEntryService.findById(journalId).orElse(null);
         if(oldEntry != null){
-            oldEntry.setTitle(updatedEntry.getTitle() != null && !updatedEntry.getTitle().equals("") ? updatedEntry.getTitle() : oldEntry.getTitle());
-            oldEntry.setContent(updatedEntry.getContent() != null && !updatedEntry.getContent().equals("") ? updatedEntry.getContent() : oldEntry.getContent());
+            oldEntry.setTitle(!Utilities.isEmpty(updatedEntry.getTitle()) ? updatedEntry.getTitle() : oldEntry.getTitle());
+            oldEntry.setContent(!Utilities.isEmpty(updatedEntry.getContent()) ? updatedEntry.getContent() : oldEntry.getContent());
         }
         journalEntryService.saveEntry(oldEntry);
         return oldEntry;

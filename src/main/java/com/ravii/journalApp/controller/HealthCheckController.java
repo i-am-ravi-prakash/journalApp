@@ -8,6 +8,6 @@ public class HealthCheckController {
 
     @GetMapping("/health-check")
     public String healthCheck(){
-        return "ok";
+        return "Application is running fine!";
     }
 }

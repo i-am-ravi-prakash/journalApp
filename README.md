@@ -2,6 +2,15 @@
 
 An AI agent can now automatically create branches and update this project programmatically. This integration streamlines the development process by leveraging AI capabilities to manage and implement changes efficiently.
 
+## Automation Capabilities
+
+CodePilot AI provides automation capabilities that enhance the development workflow by:
+
+- Automatically creating and managing branches for new features or bug fixes.
+- Implementing code changes based on predefined rules or AI-driven suggestions.
+- Running tests and ensuring code quality before merging changes.
+- Generating documentation and updating project files as needed.
+
 ## FAQ
 
 ### How do I run the application locally?

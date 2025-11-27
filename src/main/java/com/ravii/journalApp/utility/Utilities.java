@@ -1,38 +1,59 @@
 package com.ravii.journalApp.utility;
 
 import java.util.UUID;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class Utilities {
 
+    private static final Logger logger = LoggerFactory.getLogger(Utilities.class);
+
     public static long generateLongID(){
-        return UUID.randomUUID().getLeastSignificantBits() & Long.MAX_VALUE;
+        long id = UUID.randomUUID().getLeastSignificantBits() & Long.MAX_VALUE;
+        logger.debug("Generated Long ID: {}", id);
+        return id;
     }
 
     public static boolean isEmpty(Object obj) {
+        logger.debug("Checking if object is empty: {}", obj);
+
         if (obj == null) {
+            logger.debug("Object is null");
             return true;
         }
 
         if (obj instanceof String str) {
-            return str.trim().isEmpty();
+            boolean result = str.trim().isEmpty();
+            logger.debug("Object is a String. Is empty: {}", result);
+            return result;
         }
 
         if (obj instanceof java.util.Collection<?> collection) {
-            return collection.isEmpty();
+            boolean result = collection.isEmpty();
+            logger.debug("Object is a Collection. Is empty: {}", result);
+            return result;
         }
 
         if (obj instanceof java.util.Map<?, ?> map) {
-            return map.isEmpty();
+            boolean result = map.isEmpty();
+            logger.debug("Object is a Map. Is empty: {}", result);
+            return result;
         }
 
         if (obj.getClass().isArray()) {
-            return java.lang.reflect.Array.getLength(obj) == 0;
+            boolean result = java.lang.reflect.Array.getLength(obj) == 0;
+            logger.debug("Object is an Array. Is empty: {}", result);
+            return result;
         }
 
         if (obj instanceof java.util.Optional<?> optional) {
-            return optional.isEmpty();
+            boolean result = optional.isEmpty();
+            logger.debug("Object is an Optional. Is empty: {}", result);
+            return result;
         }
 
-        return obj.toString().trim().isEmpty();
+        boolean result = obj.toString().trim().isEmpty();
+        logger.debug("Object is of unknown type. Is empty: {}", result);
+        return result;
     }
 }

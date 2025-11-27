@@ -1,6 +1,8 @@
 package com.ravii.journalApp.utility;
 
 import java.util.UUID;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Utilities {
 
@@ -34,5 +36,11 @@ public class Utilities {
         }
 
         return obj.toString().trim().isEmpty();
+    }
+
+    public static String getCurrentDateTime() {
+        LocalDateTime now = LocalDateTime.now();
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        return now.format(formatter);
     }
 }

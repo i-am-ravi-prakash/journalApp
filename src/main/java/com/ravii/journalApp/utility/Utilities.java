@@ -35,4 +35,8 @@ public class Utilities {
 
         return obj.toString().trim().isEmpty();
     }
+
+    public static int compareStrings(String str1, String str2) {
+        return str1.compareTo(str2);
+    }
 }

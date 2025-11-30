@@ -1,0 +1,12 @@
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/JournalApplication.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/controller/HealthCheckController.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/controller/JournalEntryController.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/controller/UserController.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/entity/JournalEntry.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/entity/User.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/repository/JournalEntryRepository.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/repository/UserRepository.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/service/JournalEntryService.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/service/UserServices.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/utility/Constants.java
+/Users/raviprakash/Desktop/CodePilotAI/codepilot-ai-orchestrator/workspace/journalApp/src/main/java/com/ravii/journalApp/utility/Utilities.java

@@ -1,6 +1,10 @@
 package com.ravii.journalApp.utility;
 
 import java.util.UUID;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import org.w3c.dom.Document;
+import org.w3c.dom.NodeList;
 
 public class Utilities {
 
@@ -34,5 +38,20 @@ public class Utilities {
         }
 
         return obj.toString().trim().isEmpty();
+    }
+    
+    public static String getTagValueFromXML(String xmlData, String tagName) {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+            DocumentBuilder builder = factory.newDocumentBuilder();
+            Document document = builder.parse(new java.io.ByteArrayInputStream(xmlData.getBytes()));
+            NodeList nodeList = document.getElementsByTagName(tagName);
+            if (nodeList.getLength() > 0) {
+                return nodeList.item(0).getTextContent();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return null;
     }
 }
